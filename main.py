@@ -38,11 +38,18 @@ def main():
         for obj in drawable:
             obj.draw(screen)
         updatable.update(dt)
+        player.cool_down -= dt
         for asteroid in asteroids:
             if asteroid.collides_with(player) == True:
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+        for asteroid in asteroids:
+            for shot in shots:
+                if shot.collides_with(asteroid) == True:
+                    log_event("asteroid_shot")
+                    asteroid.split()
+                    shot.kill()
         pygame.display.flip()
         dt = clock.tick(60) / 1000
     
